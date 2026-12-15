@@ -9,7 +9,7 @@ export const authCopy = {
     "Signed up with Google? Use Continue with Google, or reset your password.",
   notVerified: "Please verify your email before logging in.",
   resend: "Resend verification email",
-  resent: "Verification email sent. Check your inbox.",
+  resent: "Verification email sent. Check your inbox and spam folder.",
   emailTaken:
     "An account with this email already exists. Try logging in instead.",
   emailNotSent:
@@ -30,8 +30,9 @@ export const authCopy = {
   continueWithGoogle: "Continue with Google",
   checkEmailTitle: "Check your email",
   checkEmailBody: (email: string) =>
-    `We sent a link to ${email}. Open it on this device to finish.`,
-  checkEmailNoAddress: "We sent you a link. Open it on this device to finish.",
+    `We sent a link to ${email}. Open it on this device to finish. If you can't find it, check your spam folder.`,
+  checkEmailNoAddress:
+    "We sent you a link. Open it on this device to finish. If you can't find it, check your spam folder.",
   openMail: "Open Mail",
   resendEmail: "Resend email",
   backToLogin: "Back to log in",
