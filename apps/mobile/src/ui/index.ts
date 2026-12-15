@@ -182,6 +182,7 @@ export {
 } from "./Text";
 export { TextField, type TextFieldProps } from "./TextField";
 export { useAppFonts } from "./useAppFonts";
+export { WebKeyboardViewport } from "./WebKeyboardViewport";
 export {
   setWebTabBarHidden,
   useWebTabBarHidden,

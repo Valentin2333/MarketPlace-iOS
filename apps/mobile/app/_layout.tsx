@@ -21,7 +21,12 @@ import {
   navigationColors,
   useColorSchemeName,
 } from "@/theme";
-import { sheetOptions, UIProvider, useAppFonts } from "@/ui";
+import {
+  sheetOptions,
+  UIProvider,
+  useAppFonts,
+  WebKeyboardViewport,
+} from "@/ui";
 
 initMonitoring();
 SplashScreen.preventAutoHideAsync();
@@ -70,6 +75,7 @@ function RootLayout() {
           <UIProvider describeError={describeApiError}>
             <SessionProvider onReady={onSessionReady}>
               <AppearanceSync onReady={onAppearanceReady} />
+              <WebKeyboardViewport />
               <SessionGate>
                 <Stack screenOptions={{ headerShown: false }}>
                   <Stack.Screen name="(tabs)" />
