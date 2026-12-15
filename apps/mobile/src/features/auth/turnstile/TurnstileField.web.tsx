@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useColorSchemeName } from "@/theme";
 import {
   TURNSTILE_HEIGHT,
@@ -13,13 +13,18 @@ type TurnstileApi = {
       sitekey: string;
       theme: "light" | "dark";
       size: "flexible";
+      appearance: "interaction-only";
       callback: (token: string) => void;
       "error-callback": () => void;
       "expired-callback": () => void;
+      "before-interactive-callback": () => void;
+      "after-interactive-callback": () => void;
     },
   ): string;
   remove(widgetId: string): void;
 };
+
+const PARENT_GAP = 20;
 
 const SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -59,6 +64,7 @@ export function TurnstileField({
 }: TurnstileFieldProps) {
   const scheme = useColorSchemeName();
   const container = useRef<HTMLFieldSetElement>(null);
+  const [interactive, setInteractive] = useState(false);
   const callbacks = useRef({ onToken, onError });
   callbacks.current = { onToken, onError };
 
@@ -73,12 +79,15 @@ export function TurnstileField({
           sitekey: siteKey,
           theme: scheme,
           size: "flexible",
+          appearance: "interaction-only",
           callback: (token) => callbacks.current.onToken(token),
           "error-callback": () => {
             callbacks.current.onToken(null);
             callbacks.current.onError();
           },
           "expired-callback": () => callbacks.current.onToken(null),
+          "before-interactive-callback": () => setInteractive(true),
+          "after-interactive-callback": () => setInteractive(false),
         });
       })
       .catch(() => {
@@ -86,6 +95,7 @@ export function TurnstileField({
       });
     return () => {
       cancelled = true;
+      setInteractive(false);
       if (widgetId) turnstileApi()?.remove(widgetId);
     };
   }, [siteKey, scheme, resetSignal]);
@@ -95,11 +105,16 @@ export function TurnstileField({
       ref={container}
       data-testid="turnstile"
       aria-label={TURNSTILE_LABEL}
+      aria-hidden={!interactive}
+      data-interactive={interactive ? "true" : "false"}
       style={{
-        minHeight: TURNSTILE_HEIGHT,
+        minHeight: interactive ? TURNSTILE_HEIGHT : 0,
+        height: interactive ? undefined : 0,
+        overflow: interactive ? undefined : "hidden",
         width: "100%",
         border: 0,
         margin: 0,
+        marginTop: interactive ? 0 : -PARENT_GAP,
         padding: 0,
       }}
     />
